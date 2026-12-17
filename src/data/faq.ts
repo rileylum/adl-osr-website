@@ -3,7 +3,7 @@
 // page can render the links while the schema gets the same words as plain text.
 // Edit an answer here and both outputs change together.
 
-import type { Event, GmApplications } from './events';
+import type { Event, GmApplications, GmInterest } from './events';
 import { longDate } from '../lib/format';
 
 /** A run of answer text: a plain string, or a link. `href`s starting with
@@ -21,6 +21,7 @@ export interface FaqState {
   currentEvent: Event | undefined;
   latestEvent: Event;
   gmApplications: GmApplications | undefined;
+  gmInterest: GmInterest | undefined;
   discordUrl: string;
 }
 
@@ -28,6 +29,7 @@ export function homeFaqs({
   currentEvent,
   latestEvent,
   gmApplications,
+  gmInterest,
   discordUrl,
 }: FaqState): Faq[] {
   // Off-season there's no current price, so quote the last event's and say so.
@@ -94,11 +96,19 @@ export function homeFaqs({
             { text: 'Game Submission', href: '/gm-submission/' },
             ' page to submit your game proposal.',
           ]
-        : [
-            'Yes! We welcome GMs of all experience levels. Game submissions for our next event open once the date is set — ',
-            { text: 'join our Discord', href: discordUrl },
-            " and let us know what you'd like to run.",
-          ],
+        : gmInterest
+          ? [
+              currentEvent
+                ? `Yes! We welcome GMs of all experience levels. Our GM roster for ${longDate(currentEvent.date)} is full, but you can `
+                : "Yes! We welcome GMs of all experience levels. Applications for our next event aren't open yet, but you can ",
+              { text: 'register your interest', href: '/gm-submission/' },
+              " for future cons and we'll be in touch when applications open.",
+            ]
+          : [
+              'Yes! We welcome GMs of all experience levels. Game submissions for our next event open once the date is set — ',
+              { text: 'join our Discord', href: discordUrl },
+              " and let us know what you'd like to run.",
+            ],
     },
   ];
 }

@@ -3,7 +3,7 @@
 // so every season can be tested against fixtures and a second homepage look
 // can reuse it unchanged.
 
-import type { Event, GmApplications } from './events';
+import type { Event, GmApplications, GmInterest } from './events';
 import { longDate } from '../lib/format';
 
 /** The event state the funnel depends on. Passed in rather than imported so
@@ -12,6 +12,7 @@ export interface FunnelState {
   currentEvent: Event | undefined;
   latestEvent: Event;
   gmApplications: GmApplications | undefined;
+  gmInterest: GmInterest | undefined;
   /** events.ts nextEventWindow, e.g. "February 2027". */
   nextEventWindow: string;
   socials: { discord: string; facebook: string };
@@ -82,6 +83,7 @@ export function homeFunnel({
   currentEvent,
   latestEvent,
   gmApplications,
+  gmInterest,
   nextEventWindow,
   socials,
 }: FunnelState): HomeFunnel {
@@ -105,7 +107,9 @@ export function homeFunnel({
     : currentEvent
       ? [
           [
-            "Adelaide's premier old-school gaming convention returns — and we're recruiting GMs now.",
+            gmApplications
+              ? "Adelaide's premier old-school gaming convention returns — and we're recruiting GMs now."
+              : "Adelaide's premier old-school gaming convention returns — sign-ups open soon.",
             'Register your interest below, or join our Discord to stay in the loop!',
           ],
           {
@@ -151,10 +155,15 @@ export function homeFunnel({
       games,
     ],
     venue: currentEvent?.venue.name ?? 'Adelaide — venue TBC',
-    gmLink: gmApplications && {
-      label: `GMs wanted: apply by ${longDate(gmApplications.closes).split(',')[0]}`,
-      href: '/gm-submission/',
-    },
+    gmLink: gmApplications
+      ? {
+          label: `GMs wanted: apply by ${longDate(gmApplications.closes).split(',')[0]}`,
+          href: '/gm-submission/',
+        }
+      : gmInterest && {
+          label: 'GMs: register interest for future cons',
+          href: '/gm-submission/',
+        },
     hasGames: gameCount > 0,
   };
 }

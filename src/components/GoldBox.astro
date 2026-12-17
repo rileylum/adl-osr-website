@@ -14,6 +14,7 @@ import RichText from './ui/RichText.astro';
 import {
   currentEvent,
   gmApplications,
+  gmInterest,
   latestEvent,
   nextEventWindow,
 } from '../data/events';
@@ -43,8 +44,13 @@ const faqs = homeFaqs({
   currentEvent,
   latestEvent,
   gmApplications,
+  gmInterest,
   discordUrl: site.socials.discord,
 });
+
+// The event is set but GMs aren't being recruited for it: its roster is full.
+// Mirrors CallForGames.astro, F's version of the GM window.
+const rosterFull = currentEvent && !gmApplications;
 
 // The windows between the hero and About follow index.astro's state branches.
 const games = currentEvent?.games ?? [];
@@ -192,12 +198,12 @@ const order = currentEvent
           <section class="window" aria-labelledby="h-gms-title">
             <div class="titlebar">
               <h2 id="h-gms-title" class="tb-text">
-                GMS WANTED
+                {rosterFull ? 'GAMES COMING SOON' : 'GMS WANTED'}
               </h2>
             </div>
             <div class="window-body">
               <div class="sunken">
-                {currentEvent ? (
+                {currentEvent && gmApplications ? (
                   <Fragment>
                     <p>
                       The game lineup is being assembled right now. We're
@@ -207,6 +213,19 @@ const order = currentEvent
                     <p>
                       Want to run a table? Submit your game below — confirmed
                       games will appear here as they're locked in.
+                    </p>
+                  </Fragment>
+                ) : currentEvent ? (
+                  <Fragment>
+                    <p>
+                      Our GM roster for {longDate(currentEvent.date)} is full,
+                      and the game lineup is being finalised. Games will appear
+                      here once they're locked in.
+                    </p>
+                    <p>
+                      {gmInterest
+                        ? "Keen to run a game at a future OZ ORC? Register your interest and we'll be in touch when applications open."
+                        : 'Keen to run a game at a future OZ ORC? Join our Discord and let us know.'}
                     </p>
                   </Fragment>
                 ) : gmApplications ? (
@@ -219,6 +238,17 @@ const order = currentEvent
                       GM applications are open until{' '}
                       {longDate(gmApplications.closes)}. Submit your game below,
                       or join our Discord if you'd like to chat it over first.
+                    </p>
+                  </Fragment>
+                ) : gmInterest ? (
+                  <Fragment>
+                    <p>
+                      Want to run a table at OZ ORC in {nextEventWindow}? We
+                      welcome GMs of every experience level.
+                    </p>
+                    <p>
+                      Applications aren't open yet. Register your interest and
+                      we'll be in touch when they open.
                     </p>
                   </Fragment>
                 ) : (
@@ -236,9 +266,11 @@ const order = currentEvent
                 )}
                 <div class="gb-actions">
                   <a class="gb-btn gb-btn-primary" href="/gm-submission/">
-                    {currentEvent || gmApplications
+                    {gmApplications
                       ? 'Run a Game'
-                      : 'GM Submissions'}
+                      : gmInterest
+                        ? 'Register GM Interest'
+                        : 'GM Submissions'}
                   </a>
                   <a class="gb-btn" href={site.socials.discord} {...external}>
                     <span class="icon" aria-hidden="true">
@@ -362,7 +394,6 @@ const order = currentEvent
             <li>Dice (standard polyhedral set)</li>
             <li>Pencils and paper for notes</li>
             <li>Your enthusiasm for adventure!</li>
-            <li>Your own food and drinks (non-alcoholic)</li>
           </ul>
         </div>
         <div class="inventory sunken">

@@ -20,11 +20,13 @@ const socials = {
 };
 
 const gmApplications = { formUrl: 'https://f', closes: '2026-11-30' };
+const gmInterest = { formUrl: 'https://i' };
 
 const registrationOpen: FunnelState = {
   currentEvent: sep2026,
   latestEvent: sep2026,
   gmApplications,
+  gmInterest: undefined,
   nextEventWindow: 'February 2027',
   socials,
 };
@@ -167,6 +169,41 @@ describe('homeFunnel, announced', () => {
   it('asks for GMs and falls back to the Facebook profile', () => {
     expect(funnel.stats[2]).toMatchObject({ big: 'GMs', small: ['wanted'] });
     expect(funnel.facebook).toBe(socials.facebook);
+  });
+
+  it('recruits GMs in the lead while applications are open', () => {
+    expect(funnel.lead[0]).toContain("we're recruiting GMs now");
+  });
+});
+
+describe('homeFunnel, announced with the GM roster full', () => {
+  const announced = {
+    ...sep2026,
+    warhornUrl: '',
+    facebookEventUrl: undefined,
+    games: [],
+  } as Event;
+  const funnel = homeFunnel({
+    ...registrationOpen,
+    currentEvent: announced,
+    gmApplications: undefined,
+    gmInterest,
+  });
+
+  it('stops recruiting in the lead and says sign-ups open soon', () => {
+    expect(funnel.lead[0]).not.toContain('recruiting');
+    expect(funnel.lead[0]).toContain('sign-ups open soon');
+  });
+
+  it('links the GM interest form for future cons', () => {
+    expect(funnel.gmLink).toEqual({
+      label: 'GMs: register interest for future cons',
+      href: '/gm-submission/',
+    });
+  });
+
+  it('shows games as TBA', () => {
+    expect(funnel.stats[2]).toMatchObject({ big: 'TBA', small: ['games'] });
   });
 });
 

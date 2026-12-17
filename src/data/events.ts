@@ -92,7 +92,7 @@ export interface Event {
   games: Game[];
 }
 
-// The venue is shared across both Adelaide events, so it is defined once and
+// The venue is shared across both 2026 Adelaide events, so it is defined once and
 // referenced by each — no fact typed twice, even across occurrences.
 const colonelLightGardens: Venue = {
   name: 'Colonel Light Gardens RSL',
@@ -187,7 +187,64 @@ const adelaideSep2026: Event = {
   games: adelaideSep2026Games,
 };
 
-export const events: Event[] = [adelaide2026, adelaideSep2026];
+const marionRsl: Venue = {
+  name: 'Marion RSL',
+  schemaName: 'R S L Marion Sub Branch Inc',
+  address: {
+    street: '31-39 Norfolk Road',
+    suburb: 'Marion Adelaide',
+    region: 'SA',
+    postcode: '5043',
+    country: 'AU',
+  },
+  schemaLocality: 'Marion',
+  geo: { lat: -35.0131162, lng: 138.5540002 },
+  mapEmbedUrl:
+    'https://maps.google.com/maps?q=Marion%20RSL%2C%2031-39%20Norfolk%20Road%2C%20Marion%20SA%205043&output=embed',
+  phone: '(08) 8296 4535',
+};
+
+// Adelaide Feb 2027 (OZ ORC 3) — current. Sign-ups and games aren't on the
+// site yet, so `warhornUrl` and `games` stay empty: the site shows the
+// register-interest state until they're filled in.
+const adelaideFeb2027: Event = {
+  region: 'Adelaide',
+  date: '2027-02-13',
+  // February is ACDT (daylight saving).
+  utcOffset: '+10:30',
+  status: 'current',
+  venue: marionRsl,
+  price: { amount: '15', currency: 'AUD' },
+  warhornUrl: '',
+  agenda: [
+    { label: 'Doors Open', start: '08:30', end: '09:00' },
+    {
+      label: 'Games Session 1',
+      start: '09:00',
+      end: '12:00',
+      sessionNumber: 1,
+    },
+    // Breaks run 90 minutes, 30 longer than Sep 2026's.
+    { label: 'Lunch', start: '12:00', end: '13:30' },
+    {
+      label: 'Games Session 2',
+      start: '13:30',
+      end: '16:30',
+      sessionNumber: 2,
+    },
+    { label: 'Dinner', start: '16:30', end: '18:00' },
+    {
+      label: 'Games Session 3',
+      start: '18:00',
+      end: '21:00',
+      sessionNumber: 3,
+    },
+    { label: 'Close and Pack Up', start: '21:00', end: '21:30' },
+  ],
+  games: [],
+};
+
+export const events: Event[] = [adelaide2026, adelaideSep2026, adelaideFeb2027];
 
 /** Throws if any region has more than one `current` event. Exported and pure so
  *  it can be unit-tested against a fixture; called at module load below as the
@@ -299,10 +356,22 @@ export interface GmApplications {
 /** The open call for GMs, or `undefined` when applications are closed. Drives
  *  the submission form, the homepage call for GMs, the hero button and the
  *  GM FAQ answers. */
-export const gmApplications: GmApplications | undefined = {
+export const gmApplications: GmApplications | undefined = undefined;
+
+/** A standing call for GMs to register interest in future events: a short
+ *  form that asks who's keen and what they'd run, not for a slot. Used while
+ *  `gmApplications` is `undefined`, e.g. once the current event's GM roster is
+ *  full. */
+export interface GmInterest {
+  /** Google Form embed URL — the published `…/viewform?embedded=true` link. */
+  formUrl: string;
+}
+
+/** The GM interest form, or `undefined` to fall back to pointing GMs at
+ *  Discord. Ignored while `gmApplications` is set. */
+export const gmInterest: GmInterest | undefined = {
   formUrl:
-    'https://docs.google.com/forms/d/e/1FAIpQLSfLKquyXIrU_HT2nr1_483mmVKR-xlWAHnaDA-wP4_homwWJQ/viewform?embedded=true',
-  closes: '2026-11-30',
+    'https://docs.google.com/forms/d/e/1FAIpQLSeJCJbAKsKwYepqHN9jsym1GopK6wElGlN6ZVw4EROM87oeqA/viewform?embedded=true',
 };
 
 /** Group games by the agenda's session rows, in agenda order. Pure over an

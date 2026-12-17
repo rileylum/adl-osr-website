@@ -67,16 +67,15 @@ function makeGame(session: number, title: string): Game {
 }
 
 describe('currentEvent / latestEvent', () => {
-  it('is undefined in the off-season after Sep 2026', () => {
-    expect(currentEvent).toBeUndefined();
+  it('is the Feb 2027 event at Marion RSL', () => {
+    expect(currentEvent?.date).toBe('2027-02-13');
+    expect(currentEvent?.venue.name).toBe('Marion RSL');
+    // February is daylight time — +10:30, not September's +09:30.
+    expect(currentEvent?.utcOffset).toBe('+10:30');
   });
 
-  it('latestEvent falls back to the archived Sep 2026 event with its games', () => {
-    expect(latestEvent.date).toBe('2026-09-12');
-    expect(latestEvent.status).toBe('past');
-    // September is standard time — a full hour off Feb's +10:30.
-    expect(latestEvent.utcOffset).toBe('+09:30');
-    expect(latestEvent.games).toHaveLength(17);
+  it('latestEvent is the current event', () => {
+    expect(latestEvent).toBe(currentEvent);
   });
 });
 

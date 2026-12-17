@@ -3,7 +3,12 @@ import Section from './ui/Section.astro';
 import SectionHeading from './ui/SectionHeading.astro';
 import FaqItem from './ui/FaqItem.astro';
 import RichText from './ui/RichText.astro';
-import { currentEvent, gmApplications, latestEvent } from '../data/events';
+import {
+  currentEvent,
+  gmApplications,
+  gmInterest,
+  latestEvent,
+} from '../data/events';
 import { site } from '../data/site';
 import { homeFaqs, faqPageSchema } from '../data/faq';
 
@@ -11,6 +16,7 @@ const faqs = homeFaqs({
   currentEvent,
   latestEvent,
   gmApplications,
+  gmInterest,
   discordUrl: site.socials.discord,
 });
 ---

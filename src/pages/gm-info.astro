@@ -7,8 +7,23 @@ import IconList from '../components/ui/IconList.astro';
 import ExternalLink from '../components/ui/ExternalLink.astro';
 import FaqItem from '../components/ui/FaqItem.astro';
 import { site } from '../data/site';
-import { gmApplications, nextEventWindow } from '../data/events';
-import { longDate } from '../lib/format';
+import {
+  currentEvent,
+  gmApplications,
+  gmInterest,
+  nextEventWindow,
+  sessionGroups,
+} from '../data/events';
+import { friendly, longDate } from '../lib/format';
+
+// "9:00AM–12:00PM, 1:00PM–4:00PM and 5:00PM–8:00PM", from the current event's
+// agenda, for the "When and where" answer.
+const slotTimes = currentEvent
+  ? sessionGroups(currentEvent.agenda, [])
+      .map((s) => `${friendly(s.start)}–${friendly(s.end)}`)
+      .join(', ')
+      .replace(/, ([^,]*)$/, ' and $1')
+  : '';
 
 // Hand-curated from the Mini Con, Feb 2026 and Sep 2026 game lists, merging
 // variant spellings and grouping hacks under their parent game.
@@ -123,19 +138,32 @@ const pastSystems = [
             group="gm-faq-accordion"
             open
           >
-            <p>
-              Adelaide, {nextEventWindow}. The exact date, venue and game slot
-              times are still being confirmed. We'll share them with the GM
-              mailing list and on our{' '}
-              <ExternalLink href={site.socials.discord}>Discord</ExternalLink>{
-                ' '
-              }
-              as soon as they're locked in.
-              {
-                gmApplications &&
-                  ` GM applications close ${longDate(gmApplications.closes)}.`
-              }
-            </p>
+            {
+              currentEvent ? (
+                <p>
+                  {longDate(currentEvent.date)} at {currentEvent.venue.name}.
+                  Game slots run {slotTimes}. See the{' '}
+                  <a href="/location/" class="link">
+                    Location
+                  </a>{' '}
+                  page for the address and directions.
+                  {gmApplications &&
+                    ` GM applications close ${longDate(gmApplications.closes)}.`}
+                </p>
+              ) : (
+                <p>
+                  Adelaide, {nextEventWindow}. The exact date, venue and game
+                  slot times are still being confirmed. We'll share them with
+                  the GM mailing list and on our{' '}
+                  <ExternalLink href={site.socials.discord}>
+                    Discord
+                  </ExternalLink>{' '}
+                  as soon as they're locked in.
+                  {gmApplications &&
+                    ` GM applications close ${longDate(gmApplications.closes)}.`}
+                </p>
+              )
+            }
           </FaqItem>
 
           <FaqItem question="Do GMs get free entry?" group="gm-faq-accordion">
@@ -154,49 +182,79 @@ const pastSystems = [
             </p>
           </FaqItem>
 
-          <FaqItem
-            question="How many applications should I submit?"
-            group="gm-faq-accordion"
-          >
-            <p>
-              One for each session you'd like to run. In each application, tick
-              every game slot you'd be happy to run that session in, and we'll
-              confirm which one you get. If you'd like to run the same game
-              twice, submit two applications.
-            </p>
-          </FaqItem>
+          {/* About the application form's fields, so only while it's open. */}
+          {
+            gmApplications && (
+              <Fragment>
+                <FaqItem
+                  question="How many applications should I submit?"
+                  group="gm-faq-accordion"
+                >
+                  <p>
+                    One for each session you'd like to run. In each application,
+                    tick every game slot you'd be happy to run that session in,
+                    and we'll confirm which one you get. If you'd like to run
+                    the same game twice, submit two applications.
+                  </p>
+                </FaqItem>
 
-          <FaqItem
-            question={'Can I be a "standby" GM?'}
-            group="gm-faq-accordion"
-          >
-            <p>
-              Definitely! Fill in a{' '}
-              <a href="/gm-submission/" class="link"> game application </a>{' '}
-              and select "Standby" for your game slot. Standby games are called up
-              if we get extra players or a GM has to pull out late.
-            </p>
-          </FaqItem>
+                <FaqItem
+                  question="I don't have a name for my session but I have an idea. Can I still apply?"
+                  group="gm-faq-accordion"
+                >
+                  <p>
+                    Yes! Put "TBA" in the Scenario field and tell us about your
+                    idea in the Description.
+                  </p>
+                </FaqItem>
 
-          <FaqItem
-            question="I don't have a name for my session but I have an idea. Can I still apply?"
-            group="gm-faq-accordion"
-          >
-            <p>
-              Yes! Put "TBA" in the Scenario field and tell us about your idea
-              in the Description.
-            </p>
-          </FaqItem>
+                <FaqItem
+                  question={
+                    'I don\'t know what to put for "Content Warnings". Can I still apply?'
+                  }
+                  group="gm-faq-accordion"
+                >
+                  <p>
+                    You sure can. Put "Unsure" and our friendly team will help
+                    you work it out.
+                  </p>
+                </FaqItem>
+              </Fragment>
+            )
+          }
 
-          <FaqItem
-            question={'I don\'t know what to put for "Content Warnings". Can I still apply?'}
-            group="gm-faq-accordion"
-          >
-            <p>
-              You sure can. Put "Unsure" and our friendly team will help you
-              work it out.
-            </p>
-          </FaqItem>
+          {
+            (gmApplications || gmInterest) && (
+              <FaqItem
+                question={'Can I be a "standby" GM?'}
+                group="gm-faq-accordion"
+              >
+                {gmApplications ? (
+                  <p>
+                    Definitely! Fill in a{' '}
+                    <a href="/gm-submission/" class="link">
+                      game application
+                    </a>{' '}
+                    and select "Standby" for your game slot. Standby games are
+                    called up if we get extra players or a GM has to pull out
+                    late.
+                  </p>
+                ) : (
+                  <p>
+                    Definitely! Fill in the{' '}
+                    <a href="/gm-submission/" class="link">
+                      GM interest form
+                    </a>{' '}
+                    and note under "Systems and game ideas" that you'd like to
+                    be a standby GM
+                    {currentEvent && ` for ${longDate(currentEvent.date)}`}, and
+                    what you'd run. Standby games are called up if we get extra
+                    players or a GM has to pull out late.
+                  </p>
+                )}
+              </FaqItem>
+            )
+          }
 
           <FaqItem
             question="I'm a GM who's unsure about running a game at OZ ORC. What should I do?"

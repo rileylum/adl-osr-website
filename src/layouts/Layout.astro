@@ -7,7 +7,7 @@ import Footer from '../components/Footer.astro';
 import GoldBoxChrome from '../components/GoldBoxChrome.astro';
 import OrganizationSchema from '../components/schemas/OrganizationSchema.astro';
 import { gallerySections, galleryLeadCount } from '../data/gallery';
-import { gmApplications } from '../data/events';
+import { gmApplications, gmInterest } from '../data/events';
 
 export interface Props {
   title: string;
@@ -33,10 +33,10 @@ const warmups: Record<string, { images: string[]; origins: string[] }> = {
       .map((p) => p.src),
     origins: [],
   },
-  '/gm-submission/': {
-    images: [],
-    origins: gmApplications ? [new URL(gmApplications.formUrl).origin] : [],
-  },
+  '/gm-submission/': (() => {
+    const form = gmApplications ?? gmInterest;
+    return { images: [], origins: form ? [new URL(form.formUrl).origin] : [] };
+  })(),
 };
 ---
 

@@ -6,20 +6,52 @@ import SectionHeading from '../components/ui/SectionHeading.astro';
 import Card from '../components/ui/Card.astro';
 import ExternalLink from '../components/ui/ExternalLink.astro';
 import { site } from '../data/site';
-import { gmApplications, nextEventWindow } from '../data/events';
+import {
+  currentEvent,
+  gmApplications,
+  gmInterest,
+  nextEventWindow,
+} from '../data/events';
 import { longDate } from '../lib/format';
+
+// Three states: applications open (the application form), applications closed
+// with an interest form (the interest form), or neither (Discord and the
+// mailing list).
+const description = gmApplications
+  ? `Run a game at OZ ORC ${nextEventWindow}! GM applications are open until ${longDate(gmApplications.closes)} — submit your OSR or old-school D&D game. All experience levels welcome.`
+  : gmInterest
+    ? 'Want to run a game at a future OZ ORC? Register your interest as a GM and tell us what you would love to run. All experience levels welcome.'
+    : `Run a game at OZ ORC ${nextEventWindow}! GM submissions aren't open yet — join our Discord to register your interest. All experience levels welcome.`;
+
+// The form to embed, with the line above it and the iframe's accessible name.
+const form = gmApplications
+  ? {
+      url: gmApplications.formUrl,
+      intro: `Applications close ${longDate(gmApplications.closes)}.`,
+      title: 'GM application form',
+    }
+  : gmInterest && {
+      url: gmInterest.formUrl,
+      intro: currentEvent
+        ? `Our GM roster for ${longDate(currentEvent.date)} is full. Register your interest for future cons and we'll be in touch when applications open.`
+        : "Applications aren't open yet. Register your interest and we'll be in touch when they open.",
+      title: 'GM interest form',
+    };
 ---
 
 <Layout
   title="Submit Your Game - OZ ORC GM Applications | Adelaide OSR"
-  description={gmApplications
-    ? `Run a game at OZ ORC ${nextEventWindow}! GM applications are open until ${longDate(gmApplications.closes)} — submit your OSR or old-school D&D game. All experience levels welcome.`
-    : `Run a game at OZ ORC ${nextEventWindow}! GM submissions aren't open yet — join our Discord to register your interest. All experience levels welcome.`}
+  description={description}
 >
   <Section page as="div">
-    <SectionHeading as="h1" title="Game Submission" />
+    <SectionHeading
+      as="h1"
+      title={gmApplications || !gmInterest
+        ? 'Game Submission'
+        : 'Register GM Interest'}
+    />
     {
-      !gmApplications && (
+      !form && (
         <Card class="max-w-2xl mx-auto text-center">
           <h2 class="title-card mb-2">
             Submissions for {nextEventWindow} aren't open yet
@@ -44,14 +76,12 @@ import { longDate } from '../lib/format';
       )
     }
     {
-      gmApplications && (
+      form && (
         <div class="bg-raised border-(length:--border) border-(--color-rule) p-4">
-          <p class="text-lg text-center mb-4">
-            Applications close {longDate(gmApplications.closes)}.
-          </p>
+          <p class="text-lg text-center mb-4">{form.intro}</p>
           <iframe
-            src={gmApplications.formUrl}
-            title="GM application form"
+            src={form.url}
+            title={form.title}
             width="100%"
             height="1200"
             frameborder="0"

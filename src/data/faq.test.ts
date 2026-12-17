@@ -12,6 +12,7 @@ const offSeason: FaqState = {
   currentEvent: undefined,
   latestEvent: event,
   gmApplications: undefined,
+  gmInterest: undefined,
   discordUrl: 'https://discord.gg/x',
 };
 
@@ -62,6 +63,38 @@ describe('homeFaqs', () => {
     expect(plainText(gm)).toContain('Applications close November 30th, 2026');
     expect(gm).toContainEqual({
       text: 'Game Submission',
+      href: '/gm-submission/',
+    });
+  });
+
+  it('says the roster is full and links the interest form while an event is current', () => {
+    const gm = answer(
+      {
+        ...offSeason,
+        currentEvent: { ...event, date: '2027-02-13' } as Event,
+        gmInterest: { formUrl: 'https://i' },
+      },
+      'Can I run a game as a GM?'
+    );
+    expect(plainText(gm)).toContain(
+      'Our GM roster for February 13th, 2027 is full'
+    );
+    expect(gm).toContainEqual({
+      text: 'register your interest',
+      href: '/gm-submission/',
+    });
+  });
+
+  it('links the interest form off-season when applications are closed', () => {
+    const gm = answer(
+      { ...offSeason, gmInterest: { formUrl: 'https://i' } },
+      'Can I run a game as a GM?'
+    );
+    expect(plainText(gm)).toContain(
+      "Applications for our next event aren't open yet"
+    );
+    expect(gm).toContainEqual({
+      text: 'register your interest',
       href: '/gm-submission/',
     });
   });

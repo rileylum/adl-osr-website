@@ -2,14 +2,25 @@
 import Layout from '../layouts/Layout.astro';
 import Schedule from '../components/Schedule.astro';
 import ComingSoon from '../components/ComingSoon.astro';
-import { currentEvent, nextEventWindow } from '../data/events';
-import { longDate } from '../lib/format';
+import { currentEvent, nextEventWindow, sessionGroups } from '../data/events';
+import { friendly, longDate } from '../lib/format';
+
+// Doors and game times for the description, from the agenda, so they can't
+// drift from the timetable. friendly() gives "8:30AM"; search snippets read
+// better as "8:30am".
+const time = (t: string) => friendly(t).toLowerCase().replace(':00', '');
+const sessions = currentEvent ? sessionGroups(currentEvent.agenda, []) : [];
+const times = currentEvent && {
+  doors: time(currentEvent.agenda[0].start),
+  start: time(sessions[0].start),
+  end: time(sessions[sessions.length - 1].end),
+};
 ---
 
 <Layout
   title="Event Schedule - OZ ORC | Adelaide OSR Gaming Convention"
-  description={currentEvent
-    ? `Full schedule for OZ ORC on ${longDate(currentEvent.date)} at ${currentEvent.venue.name}. Three gaming sessions with lunch and dinner breaks — doors open 8:30am, games run 9am to 8pm.`
+  description={currentEvent && times
+    ? `Full schedule for OZ ORC on ${longDate(currentEvent.date)} at ${currentEvent.venue.name}. ${sessions.length} gaming sessions with lunch and dinner breaks — doors open ${times.doors}, games run ${times.start} to ${times.end}.`
     : `The schedule for OZ ORC ${nextEventWindow} will be posted once the date and games are set. Join the mailing list to hear first.`}
 >
   {

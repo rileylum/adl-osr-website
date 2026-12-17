@@ -4,6 +4,7 @@ import Section from './ui/Section.astro';
 import SectionHeading from './ui/SectionHeading.astro';
 import Card from './ui/Card.astro';
 import IconList from './ui/IconList.astro';
+import ExternalLink from './ui/ExternalLink.astro';
 import type { Event } from '../data/events';
 import { address } from '../lib/format';
 
@@ -46,26 +47,25 @@ const addressLine = address(venue.address);
   <Card title="Getting Here" class="mt-8">
     <div class="mb-6">
       <h3 class="title-group mb-3">Parking</h3>
-      <p>
-        Street parking is available in the surrounding streets of Colonel Light
-        Gardens.
-      </p>
+      <p>The venue has its own car park, with street parking nearby.</p>
     </div>
 
     <div class="mb-6">
       <h3 class="title-group mb-3">Public Transport</h3>
       <p class="mb-2">
-        The venue is approximately 7km south of Adelaide CBD and is accessible
+        The venue is about 10km south-west of the Adelaide CBD and is accessible
         by public transport:
       </p>
       <IconList marker="arrow">
         <li>
-          <strong>Bus:</strong> Routes 631, G10, G20, G21, 200, 200B, 200C service
-          Colonel Light Gardens
+          <strong>Train:</strong> Oaklands station on the Seaford line is about a
+          15-minute walk away
         </li>
         <li>
-          <strong>Train:</strong> Nearest stations are Mitcham and Torrens Park on
-          the Belair line
+          <strong>Bus:</strong> Plan your trip with the
+          <ExternalLink href="https://www.adelaidemetro.com.au/"
+            >Adelaide Metro journey planner</ExternalLink
+          >
         </li>
       </IconList>
     </div>

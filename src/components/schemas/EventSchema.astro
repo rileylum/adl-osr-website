@@ -17,7 +17,8 @@ const endDate = eventEnd(currentEvent);
 const eventSchema = {
   '@context': 'https://schema.org',
   '@type': 'Event',
-  name: 'OZ ORC 2026',
+  // The year comes from the event's date, so it can't go stale.
+  name: `OZ ORC ${currentEvent.date.slice(0, 4)}`,
   description:
     "Adelaide's premier old-school D&D and OSR gaming convention. Experience classic tabletop RPGs with expert GMs, from original-edition D&D to weird sci-fi adventures.",
   startDate,
