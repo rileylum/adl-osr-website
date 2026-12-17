@@ -289,3 +289,25 @@ import SectionHeading from './ui/SectionHeading.astro';
     }
   }
 </style>
+
+<script>
+  // LastPass treats MailerLite's email box as a login field and keeps offering
+  // to fill it. data-lpignore tells it to leave the field alone. universal.js
+  // writes the form in after load, so watch .ml-embedded and mark the input
+  // when it appears. Runs on every astro:page-load (view transitions swap the
+  // page and its form).
+  function ignoreLastPass() {
+    const embed = document.querySelector('.ml-embedded');
+    if (!embed) return;
+    const mark = () =>
+      embed
+        .querySelectorAll('input[type="email"]:not([data-lpignore])')
+        .forEach((input) => input.setAttribute('data-lpignore', 'true'));
+    mark();
+    new MutationObserver(mark).observe(embed, {
+      childList: true,
+      subtree: true,
+    });
+  }
+  document.addEventListener('astro:page-load', ignoreLastPass);
+</script>
