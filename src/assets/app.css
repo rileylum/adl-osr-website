@@ -359,7 +359,9 @@
     padding: 0.4rem 0.7rem;
   }
 
-  .table :where(tbody tr) {
+  /* daisyUI rules a 3px, 5%-opacity line under each row. Under the dark
+     header it shows as a pale strip, so drop it on header rows too. */
+  .table :where(thead tr, tbody tr) {
     border-bottom: 0;
   }
 
