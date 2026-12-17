@@ -23,3 +23,12 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# local-only files (attendee data, drafts)
+private/
+
+# browser automation output
+.playwright-mcp/
+
+# agentctl working state
+docs/agent/
