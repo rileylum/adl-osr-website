@@ -1,0 +1,27 @@
+---
+// Cloudflare Pages serves this file with a 404 status for any unknown path.
+// Without it, Pages falls back to SPA mode and answers every unknown path with
+// the homepage and a 200, so Google files retired URLs (e.g. /what-is-osr/) as
+// duplicates of / instead of dropping them. Don't delete this page.
+import Layout from '../layouts/Layout.astro';
+import Section from '../components/ui/Section.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+---
+
+<Layout
+  title="Page Not Found - OZ ORC Adelaide"
+  description="This page doesn't exist. Head back to the OZ ORC homepage for Adelaide's old-school RPG convention."
+>
+  <Section page width="text">
+    <SectionHeading as="h1" title="Page Not Found" />
+    <div class="read-aloud" data-ui="read-aloud">
+      <p class="text-lg">
+        You search the room and find nothing. This page doesn't exist, or it has
+        moved.
+      </p>
+    </div>
+    <div class="mt-8">
+      <a href="/" class="btn btn-primary">Back to the Homepage</a>
+    </div>
+  </Section>
+</Layout>
