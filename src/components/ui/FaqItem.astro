@@ -66,8 +66,29 @@ const { question, group, open = false } = Astro.props;
     content: '\2212';
   }
 
+  /* The answer hangs under the question text, not the key: its left padding
+     is the summary's left padding + the key's min-width + its right margin
+     (sub-key's 0.2em at 1.35rem) + the gap. Keep them in step. The --measure
+     cap keeps long answers readable. On phones the hang would squeeze answers to
+     a few words a line, so they keep a plain 1rem there. */
   .answer {
-    padding: 0.85rem 1rem 1rem;
-    max-width: 70ch;
+    --hang: 1rem;
+    --measure: 70ch;
+    padding: 0.85rem 1rem 1rem var(--hang);
+    max-width: calc(var(--measure) + var(--hang) + 1rem);
+  }
+
+  @media (min-width: 640px) {
+    .answer {
+      --hang: calc(0.75rem + 2.4rem + 0.2 * 1.35rem + 0.6rem);
+    }
+  }
+
+  /* The wide FAQ box leaves a lot of room on desktops, so let lines run
+     longer there. ~90 characters is about as long as stays easy to read. */
+  @media (min-width: 1024px) {
+    .answer {
+      --measure: 90ch;
+    }
   }
 </style>
