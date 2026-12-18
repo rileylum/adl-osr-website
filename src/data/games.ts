@@ -444,6 +444,7 @@ export const adelaideFeb2027Games: Game[] = [
     description:
       'The Caverns of Quasqueton were carved out and settled by the legendary heroes Zelligar and Rogahn, who vanished nearly 30 years ago. Strange things have been reported near the caverns this past month, and the patrol the Duke of West March sent to investigate never returned. Now the Duke sends brave and skilled adventurers to find out why.',
     warhornUrl: aftergame('3d4ee2a4-2aa2-4aef-a007-731eb29676fc'),
+    gm: 'Gary Hale',
     session: 1,
     table: 4,
   },
