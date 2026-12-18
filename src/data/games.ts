@@ -498,6 +498,7 @@ export const adelaideFeb2027Games: Game[] = [
     description:
       'The third instalment of the popular Goat Quest convention games! You are magical goats living secretly on a farm, watching over the village of Skumwad, ever haunted by cults and the terrors of the night. Act normal in front of village folk, and hunt down the minions of the mutant Anti-Goat and any local evil cults you can find.',
     warhornUrl: aftergame('966d5378-57f4-4a82-871a-fc0d76f40ec7'),
+    gm: 'Chris Tamm',
     session: 2,
     table: 5,
   },
@@ -564,6 +565,7 @@ export const adelaideFeb2027Games: Game[] = [
     description:
       'A gang of magical octopus princesses have lost a magic pearl belonging to their grandfather, the terrible Lord of the Deep. Get it back before he wakes! It has washed up near a feckless human fishing village, so sneak through without disturbing the residents, or face an angry, torch-bearing mob.',
     warhornUrl: aftergame('1cdbb331-6159-4852-bef9-2cc99045fb6d'),
+    gm: 'Chris Tamm',
     session: 3,
     table: 5,
   },
