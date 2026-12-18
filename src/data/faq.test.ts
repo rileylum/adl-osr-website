@@ -39,7 +39,7 @@ describe('homeFaqs', () => {
     });
   });
 
-  it('links Warhorn and says cash at the door while an event is current', () => {
+  it('links the sign-up page and says cash at the door while an event is current', () => {
     const cost = answer(
       { ...offSeason, currentEvent: event },
       'How much does it cost?'
@@ -47,9 +47,19 @@ describe('homeFaqs', () => {
     expect(plainText(cost)).toMatch(/^Tickets are \$15 AUD per person/);
     expect(plainText(cost)).toContain('pay cash at the door');
     expect(cost).toContainEqual({
-      text: 'Warhorn event page',
+      text: 'Aftergame event page',
       href: event.warhornUrl,
     });
+  });
+
+  it('points to the Sign Up page only while sign-ups are live', () => {
+    const live = answer(
+      { ...offSeason, currentEvent: event },
+      'How do I sign up for games?'
+    );
+    expect(live).toContainEqual({ text: 'Sign Up', href: '/signup/' });
+    const questions = homeFaqs(offSeason).map((faq) => faq.question);
+    expect(questions).not.toContain('How do I sign up for games?');
   });
 
   it('gives the closing date and form link while GM applications are open', () => {

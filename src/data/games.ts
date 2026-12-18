@@ -12,6 +12,10 @@ export interface Game {
   /** The agenda session this game runs in, matched against an
    *  `AgendaRow.sessionNumber`. Replaces the rigid `slot: 1 | 2 | 3`. */
   session: number;
+  /** The venue table it runs at, as the sign-up page numbers them. With the
+   *  session it makes the game's code ("M4": morning, table 4); see
+   *  `gameCode` in events.ts. Optional: past events didn't record tables. */
+  table?: number;
 }
 
 // Games attach to an Event by reference: this per-event array is held on the
@@ -390,5 +394,177 @@ export const adelaideSep2026Games: Game[] = [
       'https://warhorn.net/events/ozorc-adelaide-september-2026/schedule/sessions/e6815d2e-be33-4231-a5d9-3c252fbaf624',
     gm: 'Jeremy Watkinson',
     session: 3,
+  },
+];
+
+// Feb 2027 games, from the Aftergame event's game listings. Each game's
+// `warhornUrl` is its Aftergame page: the field predates the move to Aftergame
+// and holds any sign-up link. Descriptions are the GMs' own pitches, trimmed
+// to the story hook.
+const aftergame = (id: string) => `https://aftergame.app/events/${id}`;
+
+export const adelaideFeb2027Games: Game[] = [
+  {
+    title: 'The Flowers of Messier_54',
+    system: 'Death in Space',
+    image: '/images/games/the-flowers-of-messier-54.webp',
+    description:
+      "Desperate for credits? You've signed on aboard the Bloom Tender, a working tow vessel heading into the asteroid belt to haul an enormous geode back to the Ring. A straightforward job, a decent payday and a chance to get ahead. But out in the dark, even the simplest jobs can take a turn for the strange.",
+    warhornUrl: aftergame('003338a6-a6ef-4050-a936-73e218437e68'),
+    gm: 'Charlie K',
+    session: 1,
+    table: 1,
+  },
+  {
+    title: 'The Great Hunt',
+    system: 'Basic Fantasy Role-Playing Game',
+    image: '/images/games/the-great-hunt.webp',
+    description:
+      "You've been captured by a strange group of people and wake in a modest room with a group of others. You come to find you're the sacrifice in a Great Hunt, but there's a catch: if you make it to the clearing on the other side of the valley, you live.",
+    warhornUrl: aftergame('83db9ce8-84f9-47c3-8386-1db10b3e29bb'),
+    gm: 'Aarkaine',
+    session: 1,
+    table: 2,
+  },
+  {
+    title: 'Swords of Aquila',
+    system: 'Original Dungeons & Dragons',
+    image: '/images/games/swords-of-aquila.webp',
+    description:
+      'An old-school adventure in the Aquilan Marches. Fight orcs, range across the wilderness and delve into dungeons for treasure and magic untold!',
+    warhornUrl: aftergame('e074d1e0-3fd4-4ef7-ac06-3d7c6fefa5a8'),
+    gm: 'Riley Lum',
+    session: 1,
+    table: 3,
+  },
+  {
+    title: 'B1: In Search of the Unknown',
+    system: 'Shadowdark',
+    image: '/images/games/b1-in-search-of-the-unknown-2027.webp',
+    description:
+      'The Caverns of Quasqueton were carved out and settled by the legendary heroes Zelligar and Rogahn, who vanished nearly 30 years ago. Strange things have been reported near the caverns this past month, and the patrol the Duke of West March sent to investigate never returned. Now the Duke sends brave and skilled adventurers to find out why.',
+    warhornUrl: aftergame('3d4ee2a4-2aa2-4aef-a007-731eb29676fc'),
+    session: 1,
+    table: 4,
+  },
+  {
+    title: 'The Ruins of Castle Mynydd',
+    system: 'Room Runners',
+    image: '/images/games/the-ruins-of-castle-mynydd.webp',
+    description:
+      "A wealthy benefactor has sent your party to the mountain ruins of Castle Mynydd to recover the All Seeing Orb. The trek took longer than expected, and the bonus pay hangs on getting it tonight: nightfall is three hours away. Room Runners is the GM's own rules-light dungeon crawler. You're no heroes; steel and sweat is how you ply your trade.",
+    warhornUrl: aftergame('1ff4529b-21d9-4082-bd62-28ce3a8f3c88'),
+    gm: 'Skinned Knees RPGs',
+    session: 1,
+    table: 6,
+  },
+  {
+    title: 'Goblin Grinder',
+    system: 'Mörk Borg',
+    image: '/images/games/goblin-grinder.webp',
+    description:
+      'The streets of Galgenbeck are littered with goblin corpses, whose mottled, ropy flesh rots but never decomposes. The living goblins are the bigger issue: they nest in basements and cupboards and wreak havoc on the hapless Galgenbeckians, and more and more townsfolk are falling to the dreaded Goblin Curse.',
+    warhornUrl: aftergame('f2ff0354-627b-41b4-b746-10ea5f8f733b'),
+    gm: 'Hamish Kelly',
+    session: 2,
+    table: 1,
+  },
+  {
+    title: "B10: Night's Dark Terror: Siege at Sukiskyn",
+    system: 'Basic Fantasy Role-Playing Game',
+    image: '/images/games/b10-night-s-dark-terror-siege-at-sukiskyn.webp',
+    description:
+      'Deep in the Kelvin River valley stands Sukiskyn, a fortified timber homestead famed for its horses. You came for a quiet night and simple trade, only to wake to war horns in the mist. Encircled by goblins with gates straining under battering rams, you must hold the palisade, protect the herd, and survive until dawn.',
+    warhornUrl: aftergame('ed90742d-5021-442b-b292-09cff753a352'),
+    gm: 'Doug Irwin',
+    session: 2,
+    table: 2,
+  },
+  {
+    title: 'The Masks Below',
+    system: 'Tales of Quahnarren',
+    image: '/images/games/the-masks-below.webp',
+    description:
+      "A folk-horror dungeon crawl set in Sholtum, an opal-mining boom town. Six years ago, masked raiders carried off two young women from a nearby village, and the search turned up nothing. Now a digger's daughter has gone missing, and you've been hired to track down the raiders before they take anyone else.",
+    warhornUrl: aftergame('1382b029-e9f8-459e-8b21-b6fded49f751'),
+    gm: 'Riley Lum',
+    session: 2,
+    table: 3,
+  },
+  {
+    title: 'Goat Quest III',
+    system: 'Elfmaids & Octopi',
+    image: '/images/games/goat-quest-iii.webp',
+    description:
+      'The third instalment of the popular Goat Quest convention games! You are magical goats living secretly on a farm, watching over the village of Skumwad, ever haunted by cults and the terrors of the night. Act normal in front of village folk, and hunt down the minions of the mutant Anti-Goat and any local evil cults you can find.',
+    warhornUrl: aftergame('966d5378-57f4-4a82-871a-fc0d76f40ec7'),
+    session: 2,
+    table: 5,
+  },
+  {
+    title: 'B2: The Caves of Chaos',
+    system: 'Shadowdark',
+    level: '3',
+    image: '/images/games/b2-the-caves-of-chaos.webp',
+    description:
+      "The Caves of Chaos, from the beloved Basic D&D module B2: The Keep on the Borderlands, may be the most explored dungeons in TTRPG history. Third-level characters take on the complex's toughest locations, including the Shunned Cavern, the Caves of the Minotaur and the dreaded Shrine of Evil Chaos. The aim is to party like it's 1979!",
+    warhornUrl: aftergame('855e8bb2-5624-485b-b35e-4fcd331edb13'),
+    gm: 'Roy Ananda',
+    session: 2,
+    table: 6,
+  },
+  {
+    title: 'Shipwreck at Skull Cove',
+    system: "Hero's Gambit",
+    image: '/images/games/shipwreck-at-skull-cove.webp',
+    description:
+      'In moments the sky turns from clear blue to a thunderous, violent storm. A day from port, your ship is being driven toward the rocky cliffs, and all hands are on deck fighting to bring her under control. All eyes search the horizon for the lighthouse and safe harbour. There it is, or was it something else?!',
+    warhornUrl: aftergame('8c13c06c-106c-4bdf-acc4-967b297c336d'),
+    gm: 'Prince Voxel',
+    session: 3,
+    table: 1,
+  },
+  {
+    title: 'S1: Tomb of Horrors',
+    system: 'Basic Fantasy Role-Playing Game',
+    image: '/images/games/s1-tomb-of-horrors-2027.webp',
+    description:
+      "Beneath a desolate hill in the far wilds lies the labyrinthine vault of the demilich Acererak, guarded by merciless traps, false doors and insidious magic. Gygax's tournament masterpiece is a wonderfully sadistic meatgrinder, built to push players to the limit of their skills and beyond. Do you have the skill, discipline and courage to emerge alive?",
+    warhornUrl: aftergame('4b080620-b0ea-4701-813b-30dc765b03a5'),
+    gm: 'Doug Irwin',
+    session: 3,
+    table: 2,
+  },
+  {
+    title: 'Blood Rayne',
+    system: 'Dungeon Delvers Twelve',
+    image: '/images/games/blood-rayne.webp',
+    description:
+      'A hundred years have passed. The heroes of old are gone and hope is fading. The last of civilisation clings on behind the walls of a city under siege, and beyond lies a forgotten world of horrors, lost treasures and the resources the survivors desperately need. A new generation answers the call to venture beyond. How long will you survive?',
+    warhornUrl: aftergame('5ce4bdf4-f74f-4e91-b96c-736fc6ce28bc'),
+    gm: 'Bannister Nicholas',
+    session: 3,
+    table: 3,
+  },
+  {
+    title: 'To Clear A Trench',
+    system: 'Twilight: 2000',
+    image: '/images/games/to-clear-a-trench.webp',
+    description:
+      'Some of the horrors of WWI, bottled into a modified Twilight: 2000 2.2e. March bravely into a well-defended and slightly anachronistic trench line and clear it with your brothers in arms, or valiantly die trying. Feel free to bring a modest pile of d20s and d6s.',
+    warhornUrl: aftergame('5b71a9b6-fae0-40ed-8270-510dd6a10ec8'),
+    gm: 'Rozmar',
+    session: 3,
+    table: 4,
+  },
+  {
+    title: 'Magic Octopus Princess Big Adventure',
+    system: 'Elfmaids & Octopi',
+    image: '/images/games/magic-octopus-princess-big-adventure.webp',
+    description:
+      'A gang of magical octopus princesses have lost a magic pearl belonging to their grandfather, the terrible Lord of the Deep. Get it back before he wakes! It has washed up near a feckless human fishing village, so sneak through without disturbing the residents, or face an angry, torch-bearing mob.',
+    warhornUrl: aftergame('1cdbb331-6159-4852-bef9-2cc99045fb6d'),
+    session: 3,
+    table: 5,
   },
 ];

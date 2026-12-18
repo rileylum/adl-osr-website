@@ -9,6 +9,8 @@ import {
   upcomingEvents,
   assertOneCurrentPerRegion,
   assertGamesMatchSessions,
+  assertUniqueGameCodes,
+  gameCode,
   sessionGroups,
   eventStart,
   eventEnd,
@@ -240,6 +242,63 @@ describe('assertGamesMatchSessions (build guard)', () => {
 
   it('passes on the real seeded events', () => {
     expect(() => assertGamesMatchSessions(events)).not.toThrow();
+  });
+});
+
+describe('gameCode', () => {
+  const agenda: AgendaRow[] = [
+    { label: 'Doors Open', start: '08:30', end: '09:00' },
+    { label: 'S1', start: '09:00', end: '12:00', sessionNumber: 1 },
+    { label: 'S2', start: '13:30', end: '16:30', sessionNumber: 2 },
+    { label: 'S3', start: '18:00', end: '21:00', sessionNumber: 3 },
+  ];
+
+  it('is the part of the day plus the table', () => {
+    expect(gameCode({ session: 1, table: 4 }, agenda)).toBe('M4');
+    expect(gameCode({ session: 2, table: 1 }, agenda)).toBe('A1');
+    expect(gameCode({ session: 3, table: 5 }, agenda)).toBe('E5');
+  });
+
+  it('puts noon in the afternoon and 5pm in the evening', () => {
+    const edges: AgendaRow[] = [
+      { label: 'Noon', start: '12:00', end: '15:00', sessionNumber: 1 },
+      { label: 'Five', start: '17:00', end: '20:00', sessionNumber: 2 },
+    ];
+    expect(gameCode({ session: 1, table: 1 }, edges)).toBe('A1');
+    expect(gameCode({ session: 2, table: 1 }, edges)).toBe('E1');
+  });
+
+  it('is undefined without a table or a matching session', () => {
+    expect(gameCode({ session: 1 }, agenda)).toBeUndefined();
+    expect(gameCode({ session: 9, table: 1 }, agenda)).toBeUndefined();
+  });
+
+  it('gives every Feb 2027 game a code', () => {
+    const feb = events.find((e) => e.date === '2027-02-13')!;
+    const codes = feb.games.map((g) => gameCode(g, feb.agenda));
+    expect(codes).not.toContain(undefined);
+    expect(codes.slice(0, 5)).toEqual(['M1', 'M2', 'M3', 'M4', 'M6']);
+  });
+});
+
+describe('assertUniqueGameCodes (build guard)', () => {
+  const agenda: AgendaRow[] = [
+    { label: 'S1', start: '09:00', end: '12:00', sessionNumber: 1 },
+    { label: 'S2', start: '13:00', end: '16:00', sessionNumber: 2 },
+  ];
+  const at = (session: number, table: number, title: string): Game => ({
+    ...makeGame(session, title),
+    table,
+  });
+
+  it('passes when codes differ', () => {
+    const all = [makeEvent({ agenda, games: [at(1, 1, 'A'), at(2, 1, 'B')] })];
+    expect(() => assertUniqueGameCodes(all)).not.toThrow();
+  });
+
+  it('throws when two games share a table in one session', () => {
+    const all = [makeEvent({ agenda, games: [at(1, 2, 'A'), at(1, 2, 'B')] })];
+    expect(() => assertUniqueGameCodes(all)).toThrow(/both have code M2/);
   });
 });
 

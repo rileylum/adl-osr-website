@@ -1,7 +1,12 @@
 ---
 import CalendarIcon from '../assets/calendar.svg?raw';
 import LocationIcon from '../assets/location.svg?raw';
-import { gmApplications, sessionGroups, type Event } from '../data/events';
+import {
+  gameCode,
+  gmApplications,
+  sessionGroups,
+  type Event,
+} from '../data/events';
 import { mil, friendly, longDate } from '../lib/format';
 import GameCard from './GameCard.astro';
 import Section from './ui/Section.astro';
@@ -90,7 +95,11 @@ const sessions = sessionGroups(agenda, games);
             />
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {session.games.map((game) => (
-                <GameCard game={game} variant="compact" />
+                <GameCard
+                  game={game}
+                  variant="compact"
+                  code={gameCode(game, agenda)}
+                />
               ))}
             </div>
           </section>

@@ -1,5 +1,5 @@
 ---
-import { currentEvent } from '../data/events';
+import { currentEvent, gameCode } from '../data/events';
 import GameCard from './GameCard.astro';
 import Section from './ui/Section.astro';
 import SectionHeading from './ui/SectionHeading.astro';
@@ -11,7 +11,15 @@ const games = currentEvent?.games ?? [];
 <Section id="games" width="wide">
   <SectionHeading title="Featured Games" />
   <div class="encounters">
-    {games.map((game) => <GameCard game={game} variant="featured" />)}
+    {
+      games.map((game) => (
+        <GameCard
+          game={game}
+          variant="featured"
+          code={currentEvent && gameCode(game, currentEvent.agenda)}
+        />
+      ))
+    }
   </div>
 </Section>
 

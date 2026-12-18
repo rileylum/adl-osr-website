@@ -1,0 +1,143 @@
+---
+// How to sign up: the Aftergame event, its schedule embedded, and help with
+// using Aftergame. The menu's Event Signup and the homepage FAQ link here.
+import Layout from '../layouts/Layout.astro';
+import DiscordIcon from '../assets/discord.svg?raw';
+import Section from '../components/ui/Section.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import Card from '../components/ui/Card.astro';
+import ExternalLink from '../components/ui/ExternalLink.astro';
+import FaqItem from '../components/ui/FaqItem.astro';
+import RichText from '../components/ui/RichText.astro';
+import { currentEvent, nextEventWindow } from '../data/events';
+import { site } from '../data/site';
+import {
+  aftergameEmbedSrc,
+  aftergameFaqs,
+  aftergameFaqSchema,
+  signupsOpenText,
+} from '../data/aftergame';
+import { longDate } from '../lib/format';
+
+const eventUrl = currentEvent?.warhornUrl;
+const embedSrc = eventUrl ? aftergameEmbedSrc(eventUrl) : undefined;
+const faqs = aftergameFaqs({
+  event: currentEvent,
+  discordUrl: site.socials.discord,
+});
+
+const description =
+  currentEvent && eventUrl
+    ? `How to sign up for games at OZ ORC on ${longDate(currentEvent.date)}. Claim your seats on Aftergame, then pay $${currentEvent.price.amount} cash at the door.`
+    : `How sign-ups for OZ ORC ${nextEventWindow} will work. Games are booked through Aftergame, a free tabletop gaming app.`;
+---
+
+<Layout title="Sign Up - OZ ORC | Claim Your Seats on Aftergame" {description}>
+  <Section page>
+    <SectionHeading
+      as="h1"
+      title="Sign Up"
+      subtitle="Claim your seats on Aftergame"
+    />
+
+    <div class="space-y-12">
+      {
+        currentEvent && eventUrl ? (
+          <Card>
+            <p class="text-lg mb-3">
+              Games for OZ ORC on {longDate(currentEvent.date)} are booked
+              through Aftergame, a free tabletop gaming app. Claim a seat in the
+              games you want, then pay ${currentEvent.price.amount} entry in
+              cash at the door on the day.
+            </p>
+            {currentEvent.signupsOpen && (
+              <p class="text-lg mb-3">
+                <strong>
+                  Seats open {signupsOpenText(currentEvent.signupsOpen)}.
+                </strong>{' '}
+                You can browse the games now.
+              </p>
+            )}
+            <div class="flex flex-col sm:flex-row gap-4 mt-6">
+              <ExternalLink href={eventUrl} class="btn btn-primary btn-lg">
+                Open the Event on Aftergame
+              </ExternalLink>
+              <a href="/schedule/" class="btn btn-outline btn-lg">
+                See the Schedule
+              </a>
+            </div>
+          </Card>
+        ) : (
+          <Card class="text-center">
+            <h2 class="title-card mb-2">
+              Sign-ups for {nextEventWindow} aren't open yet
+            </h2>
+            <p class="text-lg mb-6">
+              Games will be booked through Aftergame. Join the mailing list or
+              our Discord to hear as soon as they're up.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+              <a href="/#register" class="btn btn-primary">
+                Join the Mailing List
+              </a>
+              <ExternalLink
+                href={site.socials.discord}
+                class="btn btn-outline gap-2"
+              >
+                <Fragment set:html={DiscordIcon} />
+                Join our Discord
+              </ExternalLink>
+            </div>
+          </Card>
+        )
+      }
+
+      {
+        embedSrc && (
+          <div>
+            <SectionHeading title="Browse the Games" />
+            <div class="bg-raised border-(length:--border) border-(--color-rule) p-2">
+              <iframe
+                src={embedSrc}
+                title="OZ ORC game schedule on Aftergame"
+                width="100%"
+                height="640"
+                loading="lazy"
+                allow="clipboard-write; web-share"
+                class="w-full block"
+              >
+                Loading…
+              </iframe>
+            </div>
+          </div>
+        )
+      }
+
+      <div id="faq">
+        <SectionHeading title="Using Aftergame" />
+        <div class="space-y-2.5">
+          {
+            faqs.map((faq, i) => (
+              <FaqItem
+                question={faq.question}
+                group="aftergame-faq"
+                open={i === 0}
+              >
+                {faq.answer.map((para) => (
+                  <p class="mb-3 last:mb-0">
+                    <RichText parts={para} />
+                  </p>
+                ))}
+              </FaqItem>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </Section>
+</Layout>
+
+<script
+  type="application/ld+json"
+  set:html={JSON.stringify(aftergameFaqSchema(faqs))}
+/>

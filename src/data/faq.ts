@@ -49,13 +49,13 @@ export function homeFaqs({
     },
     {
       question: 'How much does it cost?',
-      // Warhorn handles seat booking only — there is no online payment, so the
+      // Aftergame handles seat booking only — there is no online payment, so the
       // answer has to say cash at the door or people turn up expecting to have
       // paid already.
       answer: warhornUrl
         ? [
             `${priceLead} Book your seats on our `,
-            { text: 'Warhorn event page', href: warhornUrl },
+            { text: 'Aftergame event page', href: warhornUrl },
             ' and pay cash at the door on the day.',
           ]
         : [
@@ -64,6 +64,18 @@ export function homeFaqs({
             ' to be the first to know.',
           ],
     },
+    ...(warhornUrl
+      ? [
+          {
+            question: 'How do I sign up for games?',
+            answer: [
+              'Games are booked through Aftergame, a free tabletop gaming app. Create an account, open our event, and claim a seat in the games you want. Our ',
+              { text: 'Sign Up', href: '/signup/' },
+              ' page walks you through it.',
+            ],
+          },
+        ]
+      : []),
     {
       question: "I'm new to tabletop RPGs. Can I still attend?",
       answer: [

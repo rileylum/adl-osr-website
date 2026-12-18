@@ -8,7 +8,6 @@ import DiscordIcon from '../assets/discord.svg?raw';
 import FacebookIcon from '../assets/facebook.svg?raw';
 import InstagramIcon from '../assets/instagram.svg?raw';
 import BlueskyIcon from '../assets/bluesky.svg?raw';
-import { currentEvent } from '../data/events';
 import { site } from '../data/site';
 
 const external = { target: '_blank', rel: 'noopener noreferrer' };
@@ -48,15 +47,7 @@ const socials = [
       <ul class="menu-list window">
         <li><a href="/code-of-conduct/">Code of Conduct</a></li>
         <li>
-          {
-            currentEvent?.warhornUrl ? (
-              <a href={currentEvent.warhornUrl}>Event Signup</a>
-            ) : (
-              <span class="is-disabled" title="Coming Soon">
-                Event Signup
-              </span>
-            )
-          }
+          <a href="/signup/">Event Signup</a>
         </li>
         <li><a href="/schedule/">Event Schedule</a></li>
         <li><a href="/location/">Event Location</a></li>

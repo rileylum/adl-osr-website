@@ -261,7 +261,9 @@
   line-height: var(--text-lg--line-height);
 }
 
-/* The keyed-number chips: "1." on a heading, "1a" on a card or FAQ item. */
+/* The keyed-number chips: "1." on a heading, "1a" on a card or FAQ item. A
+   chip with its own text (a game's code, "M4") shows that instead of the
+   counter. */
 @utility sub-key {
   display: inline-block;
   flex: none;
@@ -273,7 +275,7 @@
   margin-right: 0.2em;
   text-transform: none;
 
-  &::before {
+  &:empty::before {
     counter-increment: sub;
     content: counter(key) counter(sub, lower-alpha);
   }

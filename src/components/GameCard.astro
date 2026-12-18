@@ -5,9 +5,12 @@ import type { Game } from '../data/games';
 export interface Props {
   game: Game;
   variant?: 'featured' | 'compact';
+  /** The game's code ("M4"), from events.ts gameCode. Without one the chip
+   *  counts on from the section heading ("1a"). */
+  code?: string;
 }
 
-const { game, variant = 'featured' } = Astro.props;
+const { game, variant = 'featured', code } = Astro.props;
 const { title, system, image, description, warhornUrl, gm, level } = game;
 
 // Responsive-image srcset rule — the width-suffix naming convention
@@ -45,7 +48,7 @@ const rootProps = featured
     decoding="async"
   />
   <h3 class="encounter-title">
-    <span class="sub-key"></span>
+    <span class="sub-key">{code}</span>
     {title}
   </h3>
   <p class="statline">
@@ -69,7 +72,7 @@ const rootProps = featured
       <Fragment>
         <p class="desc">{description}</p>
         <ExternalLink href={warhornUrl} class="btn btn-line">
-          Sign Up on Warhorn <span aria-hidden="true">→</span>
+          Sign Up on Aftergame <span aria-hidden="true">→</span>
         </ExternalLink>
       </Fragment>
     )

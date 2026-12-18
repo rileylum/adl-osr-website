@@ -8,7 +8,12 @@
 
 import type { Address } from '../lib/format';
 import { iso } from '../lib/format';
-import { adelaide2026Games, adelaideSep2026Games, type Game } from './games';
+import {
+  adelaide2026Games,
+  adelaideFeb2027Games,
+  adelaideSep2026Games,
+  type Game,
+} from './games';
 
 /** The geographic scope of an event. At most one `current` event per region
  *  (enforced by the build guard below). Adding a region is additive. */
@@ -79,9 +84,13 @@ export interface Event {
   status: EventStatus;
   venue: Venue;
   price: Price;
-  /** Base Warhorn event URL — the navbar, hero, about, and FAQ links build on
-   *  this, and each game's per-session URL extends it. */
+  /** The event's sign-up page — the navbar, hero, about, and FAQ links use
+   *  it. Named for Warhorn, which earlier events used; Feb 2027 onwards it's
+   *  an Aftergame event. Empty until sign-ups open. */
   warhornUrl: string;
+  /** When seats open on the sign-up page, as local `YYYY-MM-DDTHH:MM`.
+   *  Optional: only shown while it's set. Clear it once seats are open. */
+  signupsOpen?: string;
   /** Facebook Event URL for this occurrence, if one exists — a funnel while
    *  registration builds. Optional; not every event has one. */
   facebookEventUrl?: string;
@@ -204,9 +213,7 @@ const marionRsl: Venue = {
   phone: '(08) 8296 4535',
 };
 
-// Adelaide Feb 2027 (OZ ORC 3) — current. Sign-ups and games aren't on the
-// site yet, so `warhornUrl` and `games` stay empty: the site shows the
-// register-interest state until they're filled in.
+// Adelaide Feb 2027 (OZ ORC 3) — current. Sign-ups run on Aftergame.
 const adelaideFeb2027: Event = {
   region: 'Adelaide',
   date: '2027-02-13',
@@ -215,7 +222,10 @@ const adelaideFeb2027: Event = {
   status: 'current',
   venue: marionRsl,
   price: { amount: '15', currency: 'AUD' },
-  warhornUrl: '',
+  // The Aftergame event; the field predates the move from Warhorn.
+  warhornUrl:
+    'https://aftergame.app/events/4fe9777f-f785-4c68-908b-83daad232a72',
+  signupsOpen: '2026-12-23T07:00',
   agenda: [
     { label: 'Doors Open', start: '08:30', end: '09:00' },
     {
@@ -241,7 +251,7 @@ const adelaideFeb2027: Event = {
     },
     { label: 'Close and Pack Up', start: '21:00', end: '21:30' },
   ],
-  games: [],
+  games: adelaideFeb2027Games,
 };
 
 export const events: Event[] = [adelaide2026, adelaideSep2026, adelaideFeb2027];
@@ -285,10 +295,49 @@ export function assertGamesMatchSessions(all: Event[]): void {
   }
 }
 
-// Build-time guards: a duplicate `current`, or a game pointing at a session the
-// agenda does not define, fails the build instead of shipping.
+/** A game's code: its session's part of the day plus its table, e.g. "M4"
+ *  for morning, table 4. The part of the day comes from the session's start
+ *  time (before noon Morning, before 5pm Afternoon, else Evening), so a new
+ *  agenda needs no extra data. `undefined` for a game with no table, or one
+ *  whose session the agenda doesn't define. */
+export function gameCode(
+  game: Pick<Game, 'session' | 'table'>,
+  agenda: AgendaRow[]
+): string | undefined {
+  if (game.table === undefined) return undefined;
+  const row = agenda.find((r) => r.sessionNumber === game.session);
+  if (!row) return undefined;
+  const hour = Number(row.start.slice(0, 2));
+  const part = hour < 12 ? 'M' : hour < 17 ? 'A' : 'E';
+  return `${part}${game.table}`;
+}
+
+/** Throws if two games in one event share a code: the same table booked twice
+ *  in a session, or two sessions in the same part of the day. Exported and
+ *  pure so it can be unit-tested against a fixture. */
+export function assertUniqueGameCodes(all: Event[]): void {
+  for (const event of all) {
+    const seen = new Map<string, string>();
+    for (const game of event.games) {
+      const code = gameCode(game, event.agenda);
+      if (code === undefined) continue;
+      const other = seen.get(code);
+      if (other) {
+        throw new Error(
+          `"${game.title}" and "${other}" (${event.region} ${event.date}) both have code ${code}.`
+        );
+      }
+      seen.set(code, game.title);
+    }
+  }
+}
+
+// Build-time guards: a duplicate `current`, a game pointing at a session the
+// agenda does not define, or two games with one code fails the build instead
+// of shipping.
 assertOneCurrentPerRegion(events);
 assertGamesMatchSessions(events);
+assertUniqueGameCodes(events);
 
 /** The sole `current` event for a region, or `undefined` in the off-season —
  *  between an event being archived and the next one getting a date. */

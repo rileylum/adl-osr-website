@@ -13,6 +13,7 @@ import FacebookIcon from '../assets/facebook.svg?raw';
 import RichText from './ui/RichText.astro';
 import {
   currentEvent,
+  gameCode,
   gmApplications,
   gmInterest,
   latestEvent,
@@ -168,6 +169,12 @@ const order = currentEvent
                     />
                     <h3>{game.title}</h3>
                     <dl class="gb-stats">
+                      {currentEvent && gameCode(game, currentEvent.agenda) && (
+                        <div>
+                          <dt>Table</dt>
+                          <dd>{gameCode(game, currentEvent.agenda)}</dd>
+                        </div>
+                      )}
                       <div>
                         <dt>System</dt>
                         <dd>{game.system}</dd>
@@ -187,7 +194,7 @@ const order = currentEvent
                     </dl>
                     <p class="desc">{game.description}</p>
                     <a class="gb-btn" href={game.warhornUrl} {...external}>
-                      Sign Up on Warhorn
+                      Sign Up on Aftergame
                     </a>
                   </li>
                 ))}
