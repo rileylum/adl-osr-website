@@ -225,7 +225,6 @@ const adelaideFeb2027: Event = {
   // The Aftergame event; the field predates the move from Warhorn.
   warhornUrl:
     'https://aftergame.app/events/4fe9777f-f785-4c68-908b-83daad232a72',
-  signupsOpen: '2026-12-18T18:00',
   agenda: [
     { label: 'Doors Open', start: '08:30', end: '09:00' },
     {
