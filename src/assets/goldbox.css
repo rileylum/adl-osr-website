@@ -643,7 +643,7 @@ html[data-look='h'] {
   }
 
   & .mm-primary {
-    font-size: 2.75rem;
+    font-size: clamp(2.1rem, 3.4vw, 2.75rem);
     padding: 0.75rem 0.75rem 0.75rem 2.8rem;
     background: var(--color-primary);
     color: var(--color-primary-content);
@@ -687,7 +687,29 @@ html[data-look='h'] {
     width: 100%;
     object-fit: cover;
     border: 2px solid var(--bevel-dark);
+  }
+
+  & .sheet-cover {
+    position: relative;
+    overflow: hidden;
     margin-bottom: 0.85rem;
+  }
+
+  /* A full game: a band across the cover's top right corner. */
+  & .ribbon {
+    position: absolute;
+    top: 1.5rem;
+    right: -2.6rem;
+    width: 10rem;
+    padding-block: 0.15rem;
+    transform: rotate(45deg);
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    line-height: 1.2;
+    background-color: var(--color-primary);
+    color: var(--color-primary-content);
+    border-block: 2px solid var(--bevel-dark);
   }
 
   & .sheet h3 {
@@ -731,9 +753,13 @@ html[data-look='h'] {
     overflow: hidden;
   }
 
+  /* Sized so "Sign Up on Aftergame" stays on one line in the narrowest card. */
   & .sheet .gb-btn {
     margin-top: auto;
     align-self: stretch;
+    font-size: 1.6rem;
+    white-space: nowrap;
+    padding-inline: 0.5rem;
   }
 
   /* ========== MAILING LIST (dialog) ========== */
@@ -1117,7 +1143,7 @@ html[data-look='h'] {
     /* A clamp() size on every item, not only Sign Up, keeps the short labels
        on one line from 320px up. */
     & .mm {
-      font-size: clamp(1.75rem, 8.4vw, 2.1rem);
+      font-size: clamp(1.4rem, 7.2vw, 2.1rem);
       padding: 0.4rem 0.5rem 0.4rem 2rem;
       justify-content: center;
       text-align: center;
@@ -1167,12 +1193,6 @@ html[data-look='h'] {
 
     & .sheet h3 {
       font-size: 2.2rem;
-    }
-
-    & .sheet .gb-btn {
-      font-size: 1.6rem;
-      white-space: nowrap;
-      padding-inline: 0.5rem;
     }
 
     & .expect {
