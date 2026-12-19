@@ -461,7 +461,7 @@ export const adelaideFeb2027Games: Game[] = [
     description:
       "The Big Bad Banksia Men have crashed the Gumnut Town Show, stuffed a hostage into a sack and scuttled off into the scrub. The only folk brave enough (or silly enough) to chase them are a handful of gumnut and blossom babies, each about the size of your thumb. An adventure in the Australian bush, inspired by May Gibbs' Gumnut stories.",
     warhornUrl: aftergame('ec62a2f2-0024-4648-b1a3-4d5dbd146f46'),
-    gm: 'Prince Voxel',
+    gm: 'Steven Pemberton',
     session: 1,
     table: 5,
   },
@@ -544,7 +544,7 @@ export const adelaideFeb2027Games: Game[] = [
     description:
       'In moments the sky turns from clear blue to a thunderous, violent storm. A day from port, your ship is being driven toward the rocky cliffs, and all hands are on deck fighting to bring her under control. All eyes search the horizon for the lighthouse and safe harbour. There it is, or was it something else?!',
     warhornUrl: aftergame('8c13c06c-106c-4bdf-acc4-967b297c336d'),
-    gm: 'Prince Voxel',
+    gm: 'Steven Pemberton',
     session: 3,
     table: 1,
   },
