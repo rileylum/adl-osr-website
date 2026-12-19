@@ -35,18 +35,21 @@ const rootProps = featured
 ---
 
 <Root {...rootProps}>
-  <img
-    src={src}
-    srcset={srcset}
-    sizes={featured
-      ? '(max-width: 859px) 86vw, 360px'
-      : '(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw'}
-    alt={featured ? alt : title}
-    width="800"
-    height="450"
-    loading="lazy"
-    decoding="async"
-  />
+  <div class="cover-art">
+    <img
+      src={src}
+      srcset={srcset}
+      sizes={featured
+        ? '(max-width: 859px) 86vw, 360px'
+        : '(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw'}
+      alt={featured ? alt : title}
+      width="800"
+      height="450"
+      loading="lazy"
+      decoding="async"
+    />
+    {full && <span class="ribbon label-caps">Waitlist</span>}
+  </div>
   <h3 class="encounter-title">
     <span class="sub-key">{code}</span>
     {title}
@@ -57,7 +60,6 @@ const rootProps = featured
         ['System', system],
         ['Level', level],
         ['GM', gm],
-        ['Seats', full && 'Waitlist'],
       ].map(
         ([label, value]) =>
           value && (
@@ -73,7 +75,7 @@ const rootProps = featured
       <Fragment>
         <p class="desc">{description}</p>
         <ExternalLink href={warhornUrl} class="btn btn-line">
-          {full ? 'Join the Waitlist' : 'Sign Up'} on Aftergame{' '}
+          {full ? 'Join the Waitlist' : 'Sign Up on Aftergame'}{' '}
           <span aria-hidden="true">→</span>
         </ExternalLink>
       </Fragment>
@@ -97,6 +99,27 @@ const rootProps = featured
     object-fit: cover;
     width: 100%;
     border: var(--border) solid var(--color-rule);
+  }
+
+  /* A full game: a band across the cover's top right corner, clipped to it. */
+  .cover-art {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ribbon {
+    position: absolute;
+    top: 1.5rem;
+    right: -2.6rem;
+    width: 10rem;
+    padding-block: 0.3rem;
+    transform: rotate(45deg);
+    text-align: center;
+    font-size: 0.95rem;
+    line-height: 1.2;
+    background-color: var(--color-primary);
+    color: var(--color-primary-content);
+    border-block: var(--border) solid var(--color-rule);
   }
 
   .encounter-title {
