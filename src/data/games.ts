@@ -16,6 +16,9 @@ export interface Game {
    *  session it makes the game's code ("M4": morning, table 4); see
    *  `gameCode` in events.ts. Optional: past events didn't record tables. */
   table?: number;
+  /** Every seat is claimed, so the site points people to the waitlist. Copied
+   *  by hand from Aftergame: update it if seats change. */
+  full?: boolean;
 }
 
 // Games attach to an Event by reference: this per-event array is held on the
@@ -414,6 +417,7 @@ export const adelaideFeb2027Games: Game[] = [
     gm: 'Charlie K',
     session: 1,
     table: 1,
+    full: true,
   },
   {
     title: 'The Great Hunt',
@@ -447,6 +451,19 @@ export const adelaideFeb2027Games: Game[] = [
     gm: 'Gary Hale',
     session: 1,
     table: 4,
+    full: true,
+  },
+  {
+    title: "Hero's Gumnut",
+    system: "Hero's Gambit",
+    // The Hero's Gambit logo, shared with Shipwreck at Skull Cove.
+    image: '/images/games/shipwreck-at-skull-cove.webp',
+    description:
+      "The Big Bad Banksia Men have crashed the Gumnut Town Show, stuffed a hostage into a sack and scuttled off into the scrub. The only folk brave enough (or silly enough) to chase them are a handful of gumnut and blossom babies, each about the size of your thumb. An adventure in the Australian bush, inspired by May Gibbs' Gumnut stories.",
+    warhornUrl: aftergame('ec62a2f2-0024-4648-b1a3-4d5dbd146f46'),
+    gm: 'Prince Voxel',
+    session: 1,
+    table: 5,
   },
   {
     title: 'The Ruins of Castle Mynydd',
@@ -458,6 +475,7 @@ export const adelaideFeb2027Games: Game[] = [
     gm: 'Skinned Knees RPGs',
     session: 1,
     table: 6,
+    full: true,
   },
   {
     title: 'Goblin Grinder',
@@ -469,6 +487,7 @@ export const adelaideFeb2027Games: Game[] = [
     gm: 'Hamish Kelly',
     session: 2,
     table: 1,
+    full: true,
   },
   {
     title: "B10: Night's Dark Terror: Siege at Sukiskyn",
@@ -480,6 +499,7 @@ export const adelaideFeb2027Games: Game[] = [
     gm: 'Doug Irwin',
     session: 2,
     table: 2,
+    full: true,
   },
   {
     title: 'The Masks Below',
@@ -491,6 +511,7 @@ export const adelaideFeb2027Games: Game[] = [
     gm: 'Riley Lum',
     session: 2,
     table: 3,
+    full: true,
   },
   {
     title: 'Goat Quest III',
@@ -514,6 +535,7 @@ export const adelaideFeb2027Games: Game[] = [
     gm: 'Roy Ananda',
     session: 2,
     table: 6,
+    full: true,
   },
   {
     title: 'Shipwreck at Skull Cove',
@@ -536,6 +558,7 @@ export const adelaideFeb2027Games: Game[] = [
     gm: 'Doug Irwin',
     session: 3,
     table: 2,
+    full: true,
   },
   {
     title: 'Blood Rayne',
@@ -558,6 +581,7 @@ export const adelaideFeb2027Games: Game[] = [
     gm: 'Rozmar',
     session: 3,
     table: 4,
+    full: true,
   },
   {
     title: 'Magic Octopus Princess Big Adventure',

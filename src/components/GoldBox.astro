@@ -191,10 +191,16 @@ const order = currentEvent
                           <dd>{game.gm}</dd>
                         </div>
                       )}
+                      {game.full && (
+                        <div>
+                          <dt>Seats</dt>
+                          <dd>Waitlist</dd>
+                        </div>
+                      )}
                     </dl>
                     <p class="desc">{game.description}</p>
                     <a class="gb-btn" href={game.warhornUrl} {...external}>
-                      Sign Up on Aftergame
+                      {game.full ? 'Join the Waitlist' : 'Sign Up'} on Aftergame
                     </a>
                   </li>
                 ))}

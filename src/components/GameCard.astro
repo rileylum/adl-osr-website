@@ -11,7 +11,7 @@ export interface Props {
 }
 
 const { game, variant = 'featured', code } = Astro.props;
-const { title, system, image, description, warhornUrl, gm, level } = game;
+const { title, system, image, description, warhornUrl, gm, level, full } = game;
 
 // Responsive-image srcset rule — the width-suffix naming convention
 // (-400w / -600w / -800w) is defined once, here, and both variants emit it.
@@ -57,6 +57,7 @@ const rootProps = featured
         ['System', system],
         ['Level', level],
         ['GM', gm],
+        ['Seats', full && 'Waitlist'],
       ].map(
         ([label, value]) =>
           value && (
@@ -72,7 +73,8 @@ const rootProps = featured
       <Fragment>
         <p class="desc">{description}</p>
         <ExternalLink href={warhornUrl} class="btn btn-line">
-          Sign Up on Aftergame <span aria-hidden="true">→</span>
+          {full ? 'Join the Waitlist' : 'Sign Up'} on Aftergame{' '}
+          <span aria-hidden="true">→</span>
         </ExternalLink>
       </Fragment>
     )
