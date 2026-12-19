@@ -277,7 +277,7 @@ describe('gameCode', () => {
     const feb = events.find((e) => e.date === '2027-02-13')!;
     const codes = feb.games.map((g) => gameCode(g, feb.agenda));
     expect(codes).not.toContain(undefined);
-    expect(codes.slice(0, 5)).toEqual(['M1', 'M2', 'M3', 'M4', 'M6']);
+    expect(codes.slice(0, 6)).toEqual(['M1', 'M2', 'M3', 'M4', 'M5', 'M6']);
   });
 });
 
