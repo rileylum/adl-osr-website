@@ -429,6 +429,7 @@ export const adelaideFeb2027Games: Game[] = [
     gm: 'Aarkaine',
     session: 1,
     table: 2,
+    full: true,
   },
   {
     title: 'Swords of Aquila',
@@ -524,6 +525,7 @@ export const adelaideFeb2027Games: Game[] = [
     gm: 'Chris Tamm',
     session: 2,
     table: 5,
+    full: true,
   },
   {
     title: 'B2: The Caves of Chaos',
@@ -571,6 +573,7 @@ export const adelaideFeb2027Games: Game[] = [
     gm: 'Bannister Nicholas',
     session: 3,
     table: 3,
+    full: true,
   },
   {
     title: 'To Clear A Trench',
@@ -594,5 +597,16 @@ export const adelaideFeb2027Games: Game[] = [
     gm: 'Chris Tamm',
     session: 3,
     table: 5,
+  },
+  {
+    title: 'In Search of the Peacock Throne',
+    system: 'Basic Fantasy Role-Playing Game',
+    image: '/images/games/in-search-of-the-peacock-throne.webp',
+    description:
+      'After a long trek through the deepest jungle, your party has found the great stepped pyramid where the jewelled peacock throne is said to lie. Getting into the dungeon is only half the puzzle. The other half is getting back out, with goblins below you and winged hunters above, carrying 500lbs of solid gold and jewels.',
+    warhornUrl: aftergame('ded028cb-3d83-487d-abaa-260843d6ee81'),
+    gm: 'Archon',
+    session: 3,
+    table: 6,
   },
 ];
